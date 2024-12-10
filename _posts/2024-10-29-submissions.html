@@ -88,7 +88,20 @@ layout: base
 </style>
 
 <div id="modal" class="modal">
-    
+    <div class="modal-content">
+        <h2>Submit here</h2>
+        <select id="task-select">
+            <option value="" disabled selected>Select a task</option>
+        </select>
+    </div>
+    <div>
+        <label for="submissionLink" style="font-size: 18px;">Submission Content:</label>
+        <input type="url" id="submissionLink" required />
+    </div>
+    <br><br>
+    <button id="submit-assignment">Submit Assignment</button>
+    <div class="output-box" id="outputBox"></div>
+
     <table id="submissions-table" style="width: 100%; margin-top: 20px;">
         <thead>
             <tr>
@@ -115,7 +128,63 @@ layout: base
     let userId=0;
 
 
+    function Submit() {
+        const urllink_submit=javaURI+"/api/submissions/Submit";
+        const urllink_comment=javaURI+"/api/Comment/create";
+        const submissionLink = document.getElementById('submissionLink').value;
+        const assignment_id = assignmentIds[assignIndex - 1];
+        const submission_time = (new Date()).toLocaleTimeString();
+        
+        const Name = document.getElementById('name').value;
+        console.log(Name);
+        const data = {
+            userId: null,
+            submission_link: submissionLink,
+            submission_time: submission_time,
+            assignment_name: selectedTask,
+            assignment_id: assignment_id,
+            name: Name
+            
+        };
 
+        fetch(urllink_submit, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        })
+        .then(response => {
+            const outputBox = document.getElementById('outputBox');
+            if (response.ok) {
+                outputBox.innerText = 'Successful Submission! ';
+                return response.json();
+            } else {
+                outputBox.innerText = 'Failed Submission! ';
+                throw new Error('Failed to submit data: ' + response.statusText);
+            }
+        })
+        .then(result => {
+            console.log('Submission successful:', result);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+    async function fetchTasks() {
+        console.log(javaURI);
+        try {
+            const response = await fetch(javaURI+"/api/assignments/", {
+                method: 'GET',
+                headers: {
+                  'Content-Type': 'application/json',
+                }
+            });
+            const assignments=await response.json();
+            console.log(assignments);
+        } catch (error) {
+            console.error('Error fetching tasks:', error);
+        }
+    }
 
     async function getUserId(){
         const url_persons = `${javaURI}/api/person/get`;

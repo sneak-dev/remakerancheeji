@@ -18,7 +18,7 @@ class GameLevelDesert {
     // Background data
     const image_src_desert = "https://github.com/user-attachments/assets/8e4e4e21-810f-405e-9a8d-9eb8c890d5a2";
     const image_data_desert = {
-        name: 'water',
+        name: 'desert',
         src: image_src_desert,
         pixels: {height: 580, width: 1038}
     };

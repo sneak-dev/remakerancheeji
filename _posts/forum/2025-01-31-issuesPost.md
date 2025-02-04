@@ -148,8 +148,29 @@ title: Issues Post
             // print out button pressed in console
             console.log('Button pressed');
             if (!isLoggedIn()) {
-                document.getElementById('response').innerHTML = 'Error: You must be logged in to submit an issue. Please visit <a href="/portfolio_2025/toolkit-login" style="color: #00f; text-decoration: underline;">Login</a> to log in.';
-                return;
+                if (!confirm('You are not logged in. Submitting will not save your post. Do you want to continue?')) {
+                    return;
+                }
+                else
+                {
+                    const author = null;
+                    const title = document.getElementById('title').value;
+                    const context = document.getElementById('problem').value;
+                    fetch('http://localhost:8085/forum/issue/post', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ title, context, author }),
+                    })
+                    .then(response => response.text())
+                    .then(data => {
+                        document.getElementById('response').innerText = 'Response: ' + data;
+                    })
+                    .catch(error => {
+                        document.getElementById('response').innerText = 'Error: ' + error;
+                    });
+                }
             }
             if (isLoggedIn()) {
                 const title = document.getElementById('title').value;

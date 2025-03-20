@@ -1,214 +1,175 @@
 ---
 layout: base
-title: Team Selection
-type: game
 permalink: /leaderboard/team-selection
+title: Team Selection
 ---
 
-<link rel="stylesheet" href="{{site.baseurl}}/assets/css/team-selection.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Viewer</title>
+    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/portfolio.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
 
-<style>
-    /* General Page Styles */
-    body {
-        font-family: 'Orbitron', sans-serif; /* Futuristic font */
-        background: #101010;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-height: 100vh;
-        justify-content: flex-start;
-        color: #fff;
-    }
-
-    /* Navbar */
-    .navbar {
-        width: 100%;
-        background: rgba(10, 10, 10, 0.85);
-        padding: 15px 0;
-        display: flex;
-        justify-content: center;
-        backdrop-filter: blur(15px); /* Glass effect */
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    .nav-buttons a {
-        color: #b3b3b3;
-        text-decoration: none;
-        margin: 0 20px;
-        font-size: 18px;
-        font-weight: 500;
-        letter-spacing: 2px;
-        transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
-    }
-
-    .nav-buttons a:hover {
-        color: #00ffff;
-        transform: translateY(-2px);
-    }
-
-    /* Main Container */
-    .container {
-        max-width: 900px;
-        margin-top: 50px;
-        padding: 40px;
-        border-radius: 20px;
-        text-align: center;
-        background-color: rgba(0, 0, 0, 0.75); /* Semi-transparent dark background */
-        width: 90%;
-        box-sizing: border-box;
-        backdrop-filter: blur(10px); /* Glassmorphism effect */
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    h1 {
-        color: #00ffff;
-        margin-bottom: 30px;
-        font-size: 36px;
-        font-weight: 700;
-        text-transform: uppercase;
-        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
-    }
-
-    /* Team List */
-    .team-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        justify-content: center;
-        margin-top: 30px;
-    }
-
-    /* Team Card */
-    .team-card {
-        background: linear-gradient(135deg, #1b1b1b, #333333);
-        color: #fff;
-        padding: 30px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        cursor: pointer;
-        text-align: center;
-        width: 220px;
-        font-weight: bold;
-        font-size: 18px;
-        transition: transform 0.3s, background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        margin: 10px;
-        border: 2px solid transparent;
-        background-image: linear-gradient(to top left, #1b1b1b, #00bcd4);
-    }
-
-    .team-card:hover {
-        transform: translateY(-10px);
-        background-color: #00bcd4;
-        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
-        border-color: #00bcd4;
-    }
-
-    .team-card.selected {
-        background-color: #00bcd4 !important;
-        transform: scale(1.1) translateY(-5px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        border-color: #00bcd4;
-    }
-
-    /* Confirm Button */
-    .btn {
-        margin-top: 40px;
-        padding: 15px 30px;
-        border: none;
-        border-radius: 25px;
-        cursor: pointer;
-        font-size: 1.3em;
-        font-weight: 600;
-        background-color: #00bcd4;
-        color: #fff;
-        letter-spacing: 1px;
-        transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-    }
-
-    .btn:hover {
-        background-color: #00bcd4;
-        transform: scale(1.05);
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Responsive Styles */
-    @media (max-width: 768px) {
-        .team-list {
-            flex-direction: column;
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: center;
             align-items: center;
+            padding: 15px 0;
+            background-color: #1c1c1c;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .nav-buttons a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .nav-buttons a:hover {
+            background-color: #ff9800;
+            transform: scale(1.1);
         }
 
-        .team-card {
-            width: 90%;
-            margin: 15px 0;
+        /* Team Viewer Container */
+        .dashboard {
+            padding: 40px;
+            text-align: center;
         }
 
-        .btn {
+        /* Title Effect */
+        .team-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff8c00, #ff22a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff22a6;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* Team Table */
+        .team-table {
             width: 100%;
-            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: #1f1f1f;
+            border-radius: 8px;
+            box-shadow: 0px 0px 15px rgba(255, 136, 0, 0.5);
+            overflow: hidden;
         }
-    }
-</style>
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+        th {
+            background-color: #ff9800;
+            color: #000;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        td {
+            background-color: #2a2a2a;
+            font-size: 16px;
+            border-bottom: 1px solid #444;
+            transition: background 0.3s;
+        }
+        tr:hover td {
+            background-color: #ff22a6;
+            color: #ffffff;
+        }
 
+        /* Member Styling */
+        .rank {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        .balance {
+            color: #00ff7f;
+            font-weight: bold;
+        }
+        .name {
+            font-weight: bold;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
 <!-- Navigation Bar -->
 <nav class="navbar">
     <div class="nav-buttons">
         <a href="{{site.baseurl}}/leaderboard/overall-leaderboard">Leaderboard</a>
-        <a href="{{site.baseurl}}/leaderboard/team-selection">Team viewer</a>
-        <a href="{{site.baseurl}}/leaderboard/team-viewer">Team viewer</a>
-        <a href="{{site.baseurl}}/leaderboard/team-leaderboard">Team leaderboard</a>
+        <a href="{{site.baseurl}}/leaderboard/team-selection">Team Selector</a>
+        <a href="{{site.baseurl}}/leaderboard/team-viewer">Team Viewer</a>
+        <a href="{{site.baseurl}}/leaderboard/team-leaderboard">Team Leaderboard</a>
     </div>
 </nav>
 
-<!-- Main Content -->
-<div class="container">
-    <h1>Select Your Team</h1>
-    <div class="team-list" id="team-list-container"></div>
-    <button class="btn" onclick="confirmSelection()">Confirm Selection</button>
+<!-- Dashboard -->
+<div class="dashboard">
+    <h1 class="team-title">Team Members</h1>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Balance</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody id="team-members-table">
+            <!-- Team Members Populated Here -->
+        </tbody>
+    </table>
 </div>
 
-<script>
-    let selectedTeam = null;
-    const teams = [
-        { id: 1, name: "Alpha Warriors" },
-        { id: 2, name: "Beta Strikers" },
-        { id: 3, name: "Gamma Defenders" },
-        { id: 4, name: "Delta Challengers" }
-    ];
+<script type="module">
+    import { javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
 
-    function renderTeams() {
-        const container = document.getElementById("team-list-container");
-        container.innerHTML = "";
-        teams.forEach(team => {
-            const card = document.createElement("div");
-            card.className = "team-card";
-            card.innerText = team.name;
-            card.dataset.id = team.id;
-            card.onclick = () => selectTeam(team.id);
-            container.appendChild(card);
-        });
-    }
+    async function fetchTeamMembers() {
+        try {
+            const response = await fetch(`${javaURI}/api/teams/members`, fetchOptions);
+            if (!response.ok) throw new Error("Failed to fetch team data");
+            const data = await response.json();
+            const teamTable = document.querySelector("#team-members-table");
+            teamTable.innerHTML = "";
 
-    function selectTeam(teamId) {
-        selectedTeam = teamId;
-        document.querySelectorAll(".team-card").forEach(card => {
-            card.classList.remove("selected");
-            if (parseInt(card.dataset.id) === teamId) {
-                card.classList.add("selected");
-            }
-        });
-    }
-
-    function confirmSelection() {
-        if (selectedTeam === null) {
-            alert("Please select a team first.");
-        } else {
-            alert(`Team ${teams.find(t => t.id === selectedTeam).name} selected!`);
-            // Backend integration placeholder
+            data.forEach((member, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td class="rank">${index + 1}</td>
+                    <td class="balance">$${Number(member.balance).toFixed(2)}</td>
+                    <td class="name">${member.name}</td>
+                `;
+                teamTable.appendChild(row);
+            });
+        } catch (error) {
+            console.error("Error fetching team data:", error);
         }
     }
 
-    renderTeams();
+    document.addEventListener("DOMContentLoaded", fetchTeamMembers);
 </script>
+</body>
+</html>

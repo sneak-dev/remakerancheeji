@@ -14,7 +14,6 @@
 #   Write an awesome description for your new site here. You can edit this line
 #   in _config.yml. It will appear in your document head meta (for Google search
 #   results) and in your feed.xml site description.
-#   This is a new site.
 
 title: Open Coding 
 description: "Class of 2026"
@@ -49,7 +48,7 @@ future: true
 #   quiet_deps: true
 #   silence_deprecations: [import]
 
-remote_theme: jekyll/minima@d4d779a
+remote_theme: pages-themes/tactile@v0.2.0
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
